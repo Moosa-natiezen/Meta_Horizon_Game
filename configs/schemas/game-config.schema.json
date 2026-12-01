@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Moosa-natiezen/Meta_Horizon_Game/configs/schemas/game-config.schema.json",
+  "title": "MHCP Game Build config document",
+  "description": "Shared shape for data-driven balance and economy configs. Every config document carries a semver schemaVersion; bump major on breaking shape changes, minor on additions, patch on value retunes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "kind", "meta"],
+  "properties": {
+    "schemaVersion": {
+      "description": "Semantic version of the document shape, not of the game.",
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?$"
+    },
+    "kind": {
+      "description": "Document concern. One concern per file.",
+      "type": "string",
+      "enum": ["balance", "economy"]
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "description"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "description": { "type": "string", "minLength": 1 },
+        "updated": { "type": "string", "format": "date" },
+        "notes": { "type": "string" }
+      }
+    },
+    "player": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "moveSpeedPxPerSec": { "type": "number", "minimum": 0 },
+        "maxHealth": { "type": "number", "minimum": 1 },
+        "invulnerabilityMs": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "loop": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "anticipationMs": { "type": "integer", "minimum": 0 },
+        "actionMs": { "type": "integer", "minimum": 0 },
+        "resolveMs": { "type": "integer", "minimum": 0 },
+        "rewardMs": { "type": "integer", "minimum": 0 },
+        "restartMs": { "type": "integer", "minimum": 0, "maximum": 2000 }
+      }
+    },
+    "difficulty": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "startValue": { "type": "number", "minimum": 0 },
+        "stepPerLoop": { "type": "number", "minimum": 0 },
+        "maxValue": { "type": "number", "minimum": 0 }
+      }
+    },
+    "economy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "startingCurrency": { "type": "integer", "minimum": 0 },
+        "currencyName": { "type": "string", "minLength": 1 },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "amount"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "amount": { "type": "number", "minimum": 0 },
+              "label": { "type": "string" }
+            }
+          }
+        },
+        "sinks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "cost"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "cost": { "type": "number", "minimum": 0 },
+              "label": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "ui": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "minTouchTargetPx": { "type": "integer", "minimum": 44 },
+        "minBodyFontPx": { "type": "integer", "minimum": 14 },
+        "language": { "type": "string", "enum": ["en"] }
+      }
+    }
+  }
+}

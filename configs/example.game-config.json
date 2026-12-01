@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "balance",
+  "meta": {
+    "name": "example",
+    "description": "Reference document showing the shape every balance/economy config follows. Values are neutral placeholders, not a balance proposal.",
+    "notes": "Copy this file, rename it, and replace the values once the concept is locked."
+  },
+  "player": {
+    "moveSpeedPxPerSec": 220,
+    "maxHealth": 3,
+    "invulnerabilityMs": 800
+  },
+  "loop": {
+    "anticipationMs": 3000,
+    "actionMs": 10000,
+    "resolveMs": 10000,
+    "rewardMs": 5000,
+    "restartMs": 1500
+  },
+  "difficulty": {
+    "startValue": 1,
+    "stepPerLoop": 0.15,
+    "maxValue": 4
+  },
+  "economy": {
+    "startingCurrency": 0,
+    "currencyName": "shards",
+    "sources": [
+      { "id": "loop-complete", "amount": 10, "label": "Loop cleared" },
+      { "id": "perfect-round", "amount": 5, "label": "No mistakes" }
+    ],
+    "sinks": [
+      { "id": "unlock-tier-2", "cost": 40, "label": "Tier 2 unlock" }
+    ]
+  },
+  "ui": {
+    "minTouchTargetPx": 44,
+    "minBodyFontPx": 16,
+    "language": "en"
+  }
+}

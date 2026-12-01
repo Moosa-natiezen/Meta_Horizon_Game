@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "economy",
+  "meta": {
+    "name": "example-economy",
+    "description": "Progression and currency skeleton. Placeholder numbers only.",
+    "notes": "Keep sources and sinks balanced so a losing player can always make progress."
+  },
+  "economy": {
+    "startingCurrency": 0,
+    "currencyName": "shards",
+    "sources": [
+      { "id": "loop-complete", "amount": 10, "label": "Loop cleared" }
+    ],
+    "sinks": [
+      { "id": "unlock-tier-2", "cost": 40, "label": "Tier 2 unlock" }
+    ]
+  }
+}
