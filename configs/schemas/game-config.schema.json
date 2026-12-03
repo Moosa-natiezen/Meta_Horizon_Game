@@ -99,6 +99,11 @@
         "minBodyFontPx": { "type": "integer", "minimum": 14 },
         "language": { "type": "string", "enum": ["en"] }
       }
+    },
+    "flags": {
+      "description": "Feature toggles read by the prototype harness (debugOverlay, fastProgression, ...).",
+      "type": "object",
+      "additionalProperties": { "type": "boolean" }
     }
   }
 }

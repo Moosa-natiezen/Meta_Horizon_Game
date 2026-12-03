@@ -13,8 +13,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  validate:
-    name: JSON, Markdown and layout
+  docs:
+    name: Docs, JSON and layout
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -24,59 +24,24 @@ jobs:
       - name: Validate configs, docs and required files
         run: node scripts/validate.mjs
 
-  tests:
-    name: Typecheck and tests (when present)
+  prototype:
+    name: Prototype typecheck, tests and build
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: prototype
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Detect Node project
-        id: project
-        shell: bash
-        run: |
-          if [ -f package.json ]; then
-            echo "present=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "present=false" >> "$GITHUB_OUTPUT"
-            echo "No package.json yet — skipping install, typecheck and tests."
-          fi
+          cache: npm
+          cache-dependency-path: prototype/package-lock.json
       - name: Install dependencies
-        if: steps.project.outputs.present == 'true'
-        shell: bash
-        run: |
-          set -euo pipefail
-          if [ -f package-lock.json ]; then
-            npm ci --no-audit --no-fund
-          elif [ -f pnpm-lock.yaml ]; then
-            npm install -g pnpm@latest
-            pnpm install --frozen-lockfile
-          elif [ -f yarn.lock ]; then
-            corepack enable
-            yarn install --immutable
-          else
-            npm install --no-audit --no-fund
-          fi
+        run: npm ci --no-audit --no-fund
       - name: Typecheck
-        if: steps.project.outputs.present == 'true'
-        shell: bash
-        run: |
-          set -euo pipefail
-          if node -e "const s=require('./package.json').scripts||{};process.exit(s.typecheck?0:1)"; then
-            npm run typecheck
-          elif [ -f tsconfig.json ]; then
-            npx --no-install tsc --noEmit
-          else
-            echo "No typecheck script or tsconfig — skipping."
-          fi
-      - name: Test
-        if: steps.project.outputs.present == 'true'
-        shell: bash
-        run: |
-          set -euo pipefail
-          if node -e "const s=require('./package.json').scripts||{};process.exit(s.test?0:1)"; then
-            npm test
-          else
-            echo "No test script — skipping."
-          fi
+        run: npm run typecheck
+      - name: Unit tests
+        run: npm test
+      - name: Build
+        run: npm run build

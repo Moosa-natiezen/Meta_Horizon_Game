@@ -15,6 +15,9 @@ Nothing about balance is hardcoded in logic.
 - Keys are `camelCase`, units are part of the key (`moveSpeedPxPerSec`, `cooldownMs`).
 - No NaN, no negative durations, no magic strings — use enumerated values.
 - Every retune records its reason in the commit message (`chore(configs): retune x`).
+- `flags` holds boolean feature toggles consumed by the prototype harness and the
+  Horizon build (`debugOverlay`, `fastProgression`, `showHitboxes`, `infiniteResources`).
+  Defaults live in `prototype/src/core/ConfigLoader.ts`; a document may add new flags.
 
 ## Files
 
@@ -22,6 +25,7 @@ Nothing about balance is hardcoded in logic.
 | --- | --- |
 | `schemas/game-config.schema.json` | Shape shared by all config documents |
 | `example.game-config.json` | Reference document with neutral placeholder values |
+| `example.economy.json` | Reference economy-only document |
 
 ## Change procedure
 

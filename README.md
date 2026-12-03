@@ -21,15 +21,15 @@ versioned configs, prototype scaffolding, and CI.
 | `docs/` | Rules reference and GDD template |
 | `prompts/horizon-studio/` | Spec → Horizon Create / Studio prompt template |
 | `configs/` | Versioned balance/economy JSON + JSON Schema |
-| `prototype/` | Mobile-viewport playable reference build |
+| `prototype/` | Genre-agnostic mobile prototyping harness (TS + Vite + Canvas) |
 | `qa/` | Pre-submission playtest checklist |
 | `scripts/validate.mjs` | Dependency-free JSON + Markdown gate (local and CI) |
 
 ## Local gate
 
 ```bash
-node scripts/validate.mjs
+node scripts/validate.mjs                         # configs, docs and layout
+cd prototype && npm test && npm run build         # harness tests and bundle
 ```
 
-Runs on every push and pull request via `.github/workflows/ci.yml`, alongside typecheck and
-tests once a `package.json` exists.
+All of it runs on every push and pull request via `.github/workflows/ci.yml`.

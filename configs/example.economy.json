@@ -1,19 +1,21 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "kind": "economy",
   "meta": {
     "name": "example-economy",
-    "description": "Progression and currency skeleton. Placeholder numbers only.",
-    "notes": "Keep sources and sinks balanced so a losing player can always make progress."
+    "description": "Reference economy-only document showing sources and sinks. Values are neutral placeholders, not a balance proposal.",
+    "notes": "One concern per file: economy tuning lives here, combat and timing live in example.game-config.json."
   },
   "economy": {
     "startingCurrency": 0,
     "currencyName": "shards",
     "sources": [
-      { "id": "loop-complete", "amount": 10, "label": "Loop cleared" }
+      { "id": "loop-complete", "amount": 10, "label": "Loop cleared" },
+      { "id": "daily-bonus", "amount": 25, "label": "First run of the day" }
     ],
     "sinks": [
-      { "id": "unlock-tier-2", "cost": 40, "label": "Tier 2 unlock" }
+      { "id": "unlock-tier-2", "cost": 40, "label": "Tier 2 unlock" },
+      { "id": "continue-run", "cost": 15, "label": "Continue after a fail" }
     ]
   }
 }

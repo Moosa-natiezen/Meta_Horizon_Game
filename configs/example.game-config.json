@@ -1,10 +1,10 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "kind": "balance",
   "meta": {
     "name": "example",
     "description": "Reference document showing the shape every balance/economy config follows. Values are neutral placeholders, not a balance proposal.",
-    "notes": "Copy this file, rename it, and replace the values once the concept is locked."
+    "notes": "Copy this file, rename it, and replace the values once the concept is locked. The flags below enable harness conveniences: the debug HUD and a shortened loop."
   },
   "player": {
     "moveSpeedPxPerSec": 220,
@@ -38,5 +38,11 @@
     "minTouchTargetPx": 44,
     "minBodyFontPx": 16,
     "language": "en"
+  },
+  "flags": {
+    "debugOverlay": true,
+    "fastProgression": true,
+    "showHitboxes": false,
+    "infiniteResources": false
   }
 }
