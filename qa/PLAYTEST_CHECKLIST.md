@@ -1,11 +1,12 @@
 # Mobile Playtest Checklist
 
-Run this on a **real phone** (and once in the Horizon mobile client) before every build
-hand-off, and a final time before submission. Tick each box with a build hash and tester
-name; anything unticked is a release blocker.
+Run this on a **real phone browser** (iOS Safari and Chrome Android, plus the installed PWA)
+before every release hand-off, and a final time before publishing. Tick each box with a build
+hash and tester name; anything unticked is a release blocker.
 
 Build: `__________`  Tester: `__________`  Date: `__________`
-Orientation tested: ☐ 9:16 portrait (360x640) ☐ 16:9 landscape (640x360)
+Orientation tested: ☐ portrait (390x844) ☐ landscape (844x390)
+Client tested: ☐ iOS Safari ☐ Chrome Android ☐ installed PWA
 
 ## 1. Input and responsiveness
 
@@ -14,9 +15,9 @@ Orientation tested: ☐ 9:16 portrait (360x640) ☐ 16:9 landscape (640x360)
 - [ ] Tap, swipe, and drag all register on the first attempt (10/10 trials).
 - [ ] Visible response to input within 100ms; no dropped inputs during rapid tapping.
 - [ ] Multi-touch does not produce stuck, double, or phantom inputs.
-- [ ] Backgrounding and returning the app resumes cleanly with no stuck state.
+- [ ] Backgrounding and returning resumes cleanly with no stuck state.
 - [ ] Incoming call/system dialog mid-run does not corrupt the session.
-- [ ] No hover-only or desktop-only affordances are required anywhere.
+- [ ] No hover-only or keyboard-only affordances are required anywhere.
 - [ ] Orientation change (if supported) preserves progress and re-lays out the HUD.
 
 ## 2. State transitions
@@ -73,14 +74,21 @@ Orientation tested: ☐ 9:16 portrait (360x640) ☐ 16:9 landscape (640x360)
 - [ ] Screen-off/screen-on mid-run does not pause audio or duplicate entities.
 - [ ] Rapid menu spam, back-button spam, and mid-transition taps do not desync state.
 
-## 8. Compliance (blocking)
+## 8. Install and offline delivery
 
-- [ ] No remixed worlds, templates, or third-party assets anywhere in the build.
-- [ ] All assets are original and logged in the GDD provenance table.
+- [ ] The site loads from a clean cache on both browsers with no console errors.
+- [ ] Asset paths work under a repository subpath (GitHub Pages) and at an itch.io root.
+- [ ] The PWA installs, launches standalone, and has a working offline shell after first load.
+- [ ] A version bump updates the service worker/cache without serving stale assets forever.
+- [ ] The deployed link matches the tested build hash.
+
+## 9. Compliance (blocking)
+
+- [ ] All assets are original or properly licensed and logged in the GDD provenance table.
 - [ ] No third-party IP, trademarks, or recognisable licensed characters.
 - [ ] The GDD describes exactly what this build does — no aspirational claims.
-- [ ] Pre-submission freeze respected: only critical fixes since the freeze date.
-- [ ] Submission package (build link, video, description) matches this tested build.
+- [ ] Content freeze respected: only critical fixes since the freeze date.
+- [ ] Submission package (build link, description) matches this tested build.
 
 ## Sign-off
 

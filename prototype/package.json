@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Genre-agnostic mobile prototyping harness for the MHCP Game Build entry.",
+  "description": "Genre-agnostic mobile prototyping harness for the open mobile-web game forge.",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

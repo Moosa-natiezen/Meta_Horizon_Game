@@ -16,7 +16,7 @@ Nothing about balance is hardcoded in logic.
 - No NaN, no negative durations, no magic strings — use enumerated values.
 - Every retune records its reason in the commit message (`chore(configs): retune x`).
 - `flags` holds boolean feature toggles consumed by the prototype harness and the
-  Horizon build (`debugOverlay`, `fastProgression`, `showHitboxes`, `infiniteResources`).
+  shipped module (`debugOverlay`, `fastProgression`, `showHitboxes`, `infiniteResources`).
   Defaults live in `prototype/src/core/ConfigLoader.ts`; a document may add new flags.
 
 ## Files
@@ -32,8 +32,8 @@ Nothing about balance is hardcoded in logic.
 1. Copy the example, or edit an existing document.
 2. Bump `schemaVersion` per the rules above.
 3. Run `node scripts/validate.mjs` — CI fails on unparsable JSON or a bad version.
-4. Update the matching keys in `docs/gdd.md` §3 tuning knobs and in the Horizon prompt's
-   exposed parameters, so prototype, config, and build stay 1:1.
+4. Update the matching keys in `docs/gdd.md` §3 tuning knobs and in the module spec under
+   `prompts/game-dev/`, so prototype, config, and shipped module stay 1:1.
 
 > Values in `example.game-config.json` are **placeholders**. Replace them during the
 > concept session; they are not a balance proposal.

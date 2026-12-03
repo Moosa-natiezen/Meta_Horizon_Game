@@ -26,9 +26,9 @@ const fail = (file, message) => errors.push(`${relative(ROOT, file) || file}: ${
 const REQUIRED = [
   "AGENTS.md",
   "README.md",
-  "docs/rules-and-rubric.md",
+  "docs/target-and-rubric.md",
   "docs/gdd-template.md",
-  "prompts/horizon-studio/PROMPT_TEMPLATE.md",
+  "prompts/game-dev/PROMPT_TEMPLATE.md",
   "configs/README.md",
   "prototype/README.md",
   "qa/PLAYTEST_CHECKLIST.md",

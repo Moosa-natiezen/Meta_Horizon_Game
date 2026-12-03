@@ -1,8 +1,11 @@
 # Prototype — genre-agnostic mobile harness
 
 A small, phone-first playable harness in TypeScript + Vite + HTML5 Canvas. It exists to
-**measure the feel of a loop and its touch controls before authoring them in Horizon
-Studio**, and it holds no game concept: the demo scene is a labelled test bench, not a game.
+**measure the feel of a loop and its touch controls before building them into the shipped
+game**, and it holds no game concept: the demo scene is a labelled test bench, not a game.
+
+The production bundle in `dist/` is the deployable static game — host it on GitHub Pages,
+itch.io, or any static host, and install it as an offline-ready PWA.
 
 ## Commands
 
@@ -38,18 +41,18 @@ prototype/
   tests/                     # Vitest: FSM, input, pool, config loader
 ```
 
-## What maps 1:1 to the Horizon build
+## What maps 1:1 to the shipped game
 
-| Harness | Horizon Studio build |
+| Harness | Shipped build |
 | --- | --- |
-| Canvas world units and camera framing | Scene scale and player spawn framing |
-| `InputController` tap / hold / drag zones | World input triggers with the same hit areas |
-| Constants in `configs/*.json` | Exposed parameters with identical keys and defaults |
+| Canvas world units and camera framing | Fixed logical viewport (390x844 / 844x390) and scene scale |
+| `InputController` tap / hold / drag zones | World input handlers with the same hit areas |
+| Constants in `configs/*.json` | Runtime config with identical keys and defaults |
 | HUD anchors and insets | HUD elements at the same anchors |
-| Loop beats (anticipate → act → resolve → reward) | The same beats in authored logic |
+| Loop beats (anticipate → act → resolve → reward) | The same beats in the shipped loop |
 | Debug HUD and telemetry JSON export | Playtest balancing input |
 
-If the harness and the Horizon build diverge, **the harness config wins**, and the
+If the harness and the shipped module diverge, **the harness config wins**, and the
 divergence is logged as a fix in `docs/gdd.md`.
 
 ## Reading the harness demo
@@ -67,5 +70,5 @@ divergence is logged as a fix in `docs/gdd.md`.
 
 - Zero runtime dependencies; Vite and TypeScript are dev-only.
 - Types crash the build, they are not warnings: `npm run typecheck` must pass.
-- Nothing here is submitted as-is — the submitted build lives in Horizon.
+- Nothing here ships as-is — `dist/` is the deployed build.
 - Keep it small. If a change does not improve the loop or the controls, do not make it.

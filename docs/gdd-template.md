@@ -4,12 +4,13 @@
 | --- | --- |
 | Working title | |
 | Genre | |
-| Platform | Meta Horizon (mobile-first) |
+| Platform | Mobile web — HTML5 Canvas / installable PWA |
+| Distribution | GitHub Pages / itch.io / static host |
 | One-line pitch | |
 | Owner | |
 | Concept locked | ☐ no ☐ yes (date: ) |
 | Content freeze | |
-| Submission date | 2026-12-18 / 2026-12-19 |
+| Target release / jam deadline | |
 | Doc version | 0.1.0 |
 
 > Copy this file to `docs/gdd.md` and fill it in during the brainstorming session. Keep it
@@ -19,8 +20,7 @@
 
 ## 1. Genre
 
-- Primary genre (must be one of: Survival & Resource Management, Simulation & Management,
-  Tower Defense & Strategy, Puzzle, 3D Platformer):
+- Primary genre (any genre; locked in the brainstorming session):
 - Secondary influence (mechanic only, not IP):
 - Why this genre fits a 60-second mobile session:
 - Comparable references (describe mechanics, never copy assets):
@@ -74,17 +74,18 @@ Describe the loop as a repeatable cycle, then time it.
 - Touch target sizes (min 44x44 px):
 - Input latency budget:
 - Failure handling (missed taps, backgrounding, interrupted touches):
+- Viewports verified: 390x844 ☐ 844x390 ☐
 - Accessibility options (remappable zones, reduced motion, colorblind-safe cues):
 
 ## 6. Audio / Visual Direction
 
-- Art style (original, producible in Horizon Create):
+- Art style (original, producible as 2D canvas/vector assets):
 - Palette (3–5 hex values) and contrast notes:
-- Readability at 360x640: silhouette test result:
+- Readability at 390x844: silhouette test result:
 - Sound design: ambience / feedback / reward stings
 - Music: original or licensed-free only — source:
 - Haptics / vibration cues:
-- Perf budget: draw calls, particle caps, texture sizes:
+- Perf budget: draw calls, particle caps, texture sizes, <16.6ms frame:
 
 ## 7. Risks and Open Questions
 
@@ -100,7 +101,8 @@ Describe the loop as a repeatable cycle, then time it.
 
 ## 9. Scope Guard
 
-- Must-have for submission:
+- Must-have for release:
 - Nice-to-have (cut first):
 - Explicitly cut:
-- Freeze rule: after the freeze date, only critical fixes land.
+- Freeze rule: after the content-freeze date, only critical fixes land before the jam
+  deadline.

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/Moosa-natiezen/Meta_Horizon_Game/configs/schemas/game-config.schema.json",
-  "title": "MHCP Game Build config document",
+  "title": "forge config document",
   "description": "Shared shape for data-driven balance and economy configs. Every config document carries a semver schemaVersion; bump major on breaking shape changes, minor on additions, patch on value retunes.",
   "type": "object",
   "additionalProperties": false,
